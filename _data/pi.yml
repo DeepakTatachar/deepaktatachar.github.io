@@ -1,22 +1,22 @@
 - name: Deepak Ravikumar
   photo: headshot.jpg
-  info: Ph.D Student, Purdue University
+  info: Applied Scientist II, Amazon
   email: dravikum@purdue.edu
   github: https://github.com/DeepakTatachar
   scholar: https://scholar.google.com/citations?user=sG8cmqUAAAAJ&hl=en
-  cv: cv/oct2026cvDeepakRavikumarPhD.pdf
+  cv: cv/dec2026cvDeepakRavikumarPhD.pdf
   linkedin: "https://linkedin.com/in/deepak-ravikumar-tatachar/"
   # Change the number below to the number of "educations" you have (up to 6)
   number_educ: 3
   education1: "(2025) Ph.D. Computer Engineering, Purdue University"
   education2: "(2019) M.S. Computer Engineering, Purdue University"
-  education3: "(2016) B.Tech ECE, M.S. Ramaiah Institute of Technology"
+  education3: "(2016) B.E. ECE, M.S. Ramaiah Institute of Technology"
   # education4: 
   # education5: 
   # education6: 
   education1short: (2025) Ph.D. Computer Engineering, Purdue University
   education2short: (2019) M.S. Computer Engineering, Purdue University
-  education3short: (2016) B.Tech ECE, M.S. Ramaiah Institute of Technology
+  education3short: (2016) B.E. ECE, M.S. Ramaiah Institute of Technology
   # education4short: 
   # education5short: 
   # education6short: 
