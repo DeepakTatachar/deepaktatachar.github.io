@@ -1,0 +1,104 @@
+// Light/dark mode. Light is the default Bootswatch theme; dark is applied when
+// _includes/theme-init.html sets data-theme="dark" on <html>.
+
+:root { color-scheme: light; }
+
+// Toggle button. Sizes are explicit because some project pages style every <button>.
+.navbar .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 8px 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, .75);
+  cursor: pointer;
+  transform: none;
+
+  &:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+  &:focus { outline: none; }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+  .icon-sun { display: none; }
+}
+
+@media (min-width: 768px) {
+  .navbar .theme-toggle { order: 2; margin-right: 0; }
+}
+
+html[data-theme="dark"] {
+  $bg: #16181b;
+  $surface: #212529;
+  $raised: #2b3035;
+  $border: #3d444b;
+  $text: #dee2e6;
+  $muted: #a7b0b8;
+  $link: #6db1ff;
+
+  color-scheme: dark;
+
+  .theme-toggle .icon-moon { display: none; }
+  .theme-toggle .icon-sun { display: block; }
+
+  body { background-color: $bg; color: $text; }
+
+  a:not(.btn):not(.nav-link):not(.navbar-brand):not([id$="-tab"]) {
+    color: $link;
+    &:hover { color: #a5d0ff; }
+  }
+
+  hr { border-top-color: $border; }
+  pre:not(.ace_editor) { color: $text; }
+  :not(pre) > code { color: #ff8fc0; }
+  .text-muted { color: $muted !important; }
+
+  .navbar { border-bottom-color: $border; }
+  .navbar.bg-dark { background-color: $surface !important; }
+  .jumbotron { background-color: $surface; }
+
+  // Red "Spotlight" / "Invited" notes on the publications page
+  .text-justify b[style*="red"] { color: #ff8080 !important; }
+
+  // QR code generator. The code itself stays on white so it can be scanned.
+  .container:not(.website) { background-color: $surface; }
+  .container h1 { color: $text; }
+  .container label { color: $muted; }
+  .container input[type="text"],
+  .container select {
+    background-color: $raised;
+    border-color: $border;
+    color: $text;
+  }
+  .container button:disabled { background-color: #495057; }
+  .qr-code-display { background-color: $raised; border-color: $border; }
+  #qrPlaceholder { color: $muted; }
+
+  // Todo tracker
+  #priorityTable {
+    background-color: $surface;
+    th, td { border-color: $border; }
+    th { background-color: $raised; color: $text; }
+    tr.over { border-top-color: $text; }
+    .editable:hover { background-color: $raised; }
+    .done, .action-button { color: $muted; }
+    .action-button:hover { color: #ffc107; }
+    .completed-row,
+    .completed-row .done { color: #a3d9b1; }
+    .completed-row { background-color: #1e3a28; }
+    .completed-row .editable:hover { background-color: #28503a; }
+  }
+
+  // The Cortex-M0 simulator has its own light design, including the code editor,
+  // so it is kept light as a whole.
+  .website {
+    color-scheme: light;
+    background-color: #edeeef;
+    color: #373a3c;
+    pre:not(.ace_editor) { color: #212529; }
+    :not(pre) > code { color: #e83e8c; }
+  }
+}

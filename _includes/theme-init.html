@@ -1,0 +1,38 @@
+<!-- Runs before the page is drawn so the right theme shows immediately.
+     A saved choice wins; otherwise follow the system setting. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function saved() {
+      try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    }
+    function apply() {
+      var choice = saved();
+      if (choice !== 'dark' && choice !== 'light') {
+        choice = system && system.matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', choice);
+      var button = document.getElementById('theme-toggle');
+      if (button) {
+        var label = 'Switch to ' + (choice === 'dark' ? 'light' : 'dark') + ' mode';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
+    }
+
+    apply();
+    document.addEventListener('DOMContentLoaded', function () {
+      apply();
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        apply();
+        root.setAttribute('data-theme', next); // still works if storage is blocked
+      });
+    });
+    if (system && system.addEventListener) system.addEventListener('change', apply);
+    window.addEventListener('storage', apply); // keep other open tabs in step
+  })();
+</script>
